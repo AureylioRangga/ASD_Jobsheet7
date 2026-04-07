@@ -1,51 +1,43 @@
 import java.util.Scanner;
 public class MahasiswaDemo07 {
     public static void main(String[] args) {
-        MahasiswaBerprestasi07 list = new MahasiswaBerprestasi07(5);
+        System.out.println("===============================================");
+        System.out.println("Program Demo Mahasiswa dengan Sequential Search");
+        System.out.println("===============================================\n");
+        
+        MahasiswaBerprestasi07 list = new MahasiswaBerprestasi07();
         Scanner sc = new Scanner(System.in);
-        int jumMhs=5;
+        int jumlahMahasiswa = 5; 
 
-        for(int i=0; i<jumMhs; i++){
-            System.out.println("Masukkan Data Mahasiswa ke-" + (i + 1));
-            System.out.print("NIM   : ");
+        System.out.println("--- Input Data Mahasiswa ---");
+        for (int i = 0; i < jumlahMahasiswa; i++) {
+            System.out.println("Mahasiswa ke-" + (i + 1));
+            System.out.print("NIM    : ");
             String nim = sc.nextLine();
-            System.out.print("Nama  : ");
+            System.out.print("Nama   : ");
             String nama = sc.nextLine();
-            System.out.print("Kelas : ");
+            System.out.print("Kelas  : ");
             String kelas = sc.nextLine();
-            System.out.print("IPK   : ");
-            double ipk = sc.nextDouble();
-            sc.nextLine(); // membersihkan buffer
-            System.out.println("--------------------------");
-            list.tambah (new Mahasiswa07(nim, nama, kelas, ipk));
+            System.out.print("IPK    : ");
+            String ipk = sc.nextLine();
+            double ipkValue = Double.parseDouble(ipk);
+
+            list.tambah(new Mahasiswa07(nim, nama, kelas, ipkValue));
+            System.out.println();
         }
-
+        
         list.tampil();
-        //melakukan pencarian data sequential
-        System.out.println("--------------------------");
-        System.out.println("Pencarian Data");
-        System.out.println("--------------------------");
-        System.out.println("IPK: ");
-        double cari = sc.nextDouble();
+        
+        // binary search
+        System.out.println("\n--- Pencarian Binary Search ---");
+        System.out.print("Masukkan nilai IPK yang ingin dicari: ");
+        double nilaiCariBinary = sc.nextDouble();
+        System.out.println("Mencari mahasiswa dengan IPK: " + nilaiCariBinary);
 
-        //melakukan pencarian data Binary
-        System.out.println("-----------------------------");
-        System.out.println("Pencarian data");
-        System.out.println("-----------------------------");
-        System.out.println("masukkan ipk mahasiswa yang dicari: ");
-        System.out.println("IPK: ");
-        cari = sc.nextDouble();
-        System.out.println("-----------------------------");
-        System.out.println("menggunakan binary search");
-        System.out.println("-----------------------------");
-        double posisi2 = list.findBinarySearch(cari, 0, jumMhs-1);
-        int pss2 = (int) posisi2;
-        list.tampilPosisi(cari, pss2);
-        list.tampilDataSearch(cari, pss2);
-
-        System.out.println("Menggunakan Sequential Search");
-        int posisi = list.sequentialSearching(cari);
-        list.tampilPosisi(cari, posisi);
-        list.tampilDataSearch(cari, posisi);
+        // Menampilkan hasil pencarian binary search
+        System.out.println("\n--- Hasil Pencarian meggunakan binary searching ---");
+        int posisiBinary = list.findBinarySearch(nilaiCariBinary, 0, jumlahMahasiswa - 1);
+        list.tampilPoisisi(nilaiCariBinary, posisiBinary);
+        list.tampilDataSearch(nilaiCariBinary, posisiBinary);
     }
 }

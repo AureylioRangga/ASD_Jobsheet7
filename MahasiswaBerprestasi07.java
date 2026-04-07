@@ -1,129 +1,74 @@
 public class MahasiswaBerprestasi07 {
-    Mahasiswa07[] listMhs;  
-    int idx;
 
-        
-    int sequentialSearching(double cari){
+    private Mahasiswa07[] listMhs;
+    private int idx;
+    public MahasiswaBerprestasi07() {
+        listMhs = new Mahasiswa07[5];
+        idx = 0;
+    }
+    
+    public void tambah(Mahasiswa07 mhs) {
+        if (idx < listMhs.length) {
+            listMhs[idx] = mhs;
+            idx++;
+            System.out.println("Mahasiswa berhasil ditambahkan!");
+        } else {
+            System.out.println("Kapasitas array penuh!");
+        }
+    }
+    
+    public void tampil() {
+        System.out.println("\n========== Daftar Mahasiswa ==========");
+        for (int i = 0; i < idx; i++) {
+            System.out.println((i + 1) + ". ");
+            listMhs[i].tampilkanInfo();
+            System.out.println();
+        }
+    }
+    
+    public void tampilPoisisi(double x, int pos) {
+        if (pos != -1) {
+            System.out.println("Data dengan nilai IPK " + x + " ditemukan!");
+            System.out.println("Posisi index: " + pos);
+        } else {
+            System.out.println("Data dengan nilai IPK " + x + " tidak ditemukan!");
+        }
+    }
+    
+    public void tampilDataSearch(double x, int pos) {
+        System.out.println("\n========== Hasil Pencarian ==========");
+        if (pos != -1) {
+            System.out.println("Data ditemukan pada posisi " + pos + ":");
+            listMhs[pos].tampilkanInfo();
+        } else {
+            System.out.println("Data dengan nilai IPK " + x + " tidak ditemukan");
+        }
+    }
+
+    public int sequentialSearching(double cari) {
         int posisi = -1;
-        for (int j=0; j<listMhs.length; j++){
-            if(listMhs[j].ipk==cari){
-                posisi = j;
+        for (int i = 0; i < idx; i++) {
+            if (listMhs[i].nilaiIpk == cari) {
+                posisi = i;
                 break;
             }
         }
         return posisi;
     }
-    // Percobaan Binary Search
-    int findBinarySearch(double cari, int left, int right){ 
+    
+    int findBinarySearch(double cari, int left, int right) {
         int mid;
-        if (right >=left){
-            mid =(left + right)/2;
-            if (cari == listMhs[mid].ipk){
-                return mid;
+        if (right >= left) {
+             mid = (left + right) / 2;
+            if (cari == listMhs[mid].nilaiIpk) {
+                return (mid);
             }
-            else if (listMhs[mid].ipk>cari){
-                return findBinarySearch(cari, left, mid-1);
-            }
-            else{
-                return findBinarySearch(cari, mid+1, right);
+            else if (listMhs[mid].nilaiIpk > cari) {
+                return findBinarySearch(cari, left, mid - 1);
+            } else {
+            return findBinarySearch(cari, mid + 1, right);
             }
         }
         return -1;
-    }
-
-        void tampilPosisi(double x, int pos){
-            if (pos!=-1){
-                System.out.println("data mahasiswa dengan IPK :" +x+ " ditemukan pada indeks" +pos);
-
-            }else{
-                System.out.println("data " +x+ "tidak ditemukan");
-    
-        }
-    }
-
-        void tampilDataSearch(double x, int pos){
-            if (pos !=-1){
-                System.out.println("nim\t : "+listMhs[pos].nim);
-                System.out.println("nama\t : "+listMhs[pos].nama);
-                System.out.println("kelas\t : "+listMhs[pos].kelas);
-                System.out.println("ipk\t : "+x);
-
-            }else{
-                System.out.println("Data mahasiswa dengan IPK " +x+ "tidak ditemukan");
-
-        }
-    }
-
-    MahasiswaBerprestasi07(int kapasitas) {
-        listMhs = new Mahasiswa07[kapasitas];
-        idx = 0;
-    }
-
-
-    void tambah(Mahasiswa07 m) {
-        if (idx < listMhs.length) {
-            listMhs[idx] = m;
-            idx++;
-        } else {
-            System.out.println("data sudah penuh");
-        }
-    }
-
-    void tampil() {
-        for (Mahasiswa07 m : listMhs) {
-            m.tampilInformasi();
-            System.out.println("---------------------------");
-        }
-    }
-
-    void bubbleSort() {
-        for (int i = 0; i < listMhs.length - 1; i++) {
-            for (int j = 1; j < listMhs.length - i; j++) {
-                if (listMhs[j].ipk > listMhs[j - 1].ipk) {
-                    Mahasiswa07 tmp = listMhs[j];
-                    listMhs[j]     = listMhs[j - 1];
-                    listMhs[j - 1] = tmp;
-                }
-            }
-        }
-    }
-
-    void selectionSort() {
-        for (int i = 0; i < listMhs.length - 1; i++) {
-            int idxMin = i;
-            for (int j = i + 1; j < listMhs.length; j++) {
-                if (listMhs[j].ipk < listMhs[idxMin].ipk) {
-                    idxMin = j;
-                }
-            }
-            Mahasiswa07 tmp      = listMhs[idxMin];
-            listMhs[idxMin]    = listMhs[i];
-            listMhs[i]         = tmp;
-        }
-    }
-
-    void insertionSort() {
-        for (int i = 1; i < listMhs.length; i++) {
-            Mahasiswa07 temp = listMhs[i];
-            int j = i;
-            while (j > 0 && listMhs[j - 1].ipk > temp.ipk) {
-                listMhs[j] = listMhs[j - 1];
-                j--;
-            }
-            listMhs[j] = temp;
-        }
-    }
-
-    void insertionSortDesc() {
-        for (int i = 1; i < listMhs.length; i++) {
-            Mahasiswa07 temp = listMhs[i];
-            int j = i;
-            while (j > 0 && listMhs[j - 1].ipk < temp.ipk) {
-                listMhs[j] = listMhs[j - 1];
-                j--;
-            }
-            listMhs[j] = temp;
-
-        }
-    }
+    }   
 }
